@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website resmi PB Maba Raya, Persatuan Bulutangkis Maba Raya.">
+  <title>PB Maba Raya | Persatuan Bulutangkis</title>
+  <style>
+    :root{--navy:#071d3a;--blue:#0759a8;--gold:#ffd21f;--light:#eef4fb;--ink:#17283b;--muted:#627286;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #0002}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px}
+    .mark{height:46px;width:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:24px}
+    .brand small{display:block;font-size:10px;letter-spacing:1.2px;color:#cbd9e7;font-weight:500}
+    nav{display:flex;gap:20px;font-size:13px;font-weight:bold}
+    nav a:hover{color:var(--gold)}
+    .menu{display:none;background:none;border:0;color:white;font-size:26px}
+    .hero{background:linear-gradient(100deg,#061a36ed,#073c75c9),radial-gradient(circle at 75% 30%,#1686d5,#071d3a 70%);color:white;padding:105px 0 90px}
+    .tag{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
+    h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:18px 0}
+    h1 span{color:var(--gold)}
+    .hero h2{font-size:clamp(22px,3vw,34px);color:white;margin-bottom:15px}
+    .hero p{max-width:650px;color:#e0eaf4;font-size:18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;border:0;border-radius:6px;padding:13px 21px;font-weight:bold;cursor:pointer}
+    .primary{background:var(--gold);color:var(--navy)}
+    .outline{border:1px solid #ffffffa8;color:white}
+    section{padding:75px 0}
+    .soft{background:var(--light)}
+    .heading{max-width:700px;margin-bottom:32px}
+    .heading .tag{color:var(--blue)}
+    h2{font-size:clamp(28px,4vw,40px);color:var(--navy);line-height:1.2;margin:8px 0 12px}
+    .muted{color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .emblem{min-height:290px;border-radius:14px;background:linear-gradient(145deg,#0759a8,#071d3a);display:grid;place-items:center;text-align:center;color:var(--gold);font-size:75px}
+    .emblem small{display:block;color:white;font-size:15px;letter-spacing:3px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:10px;padding:24px;box-shadow:0 8px 24px #0b2b4b10}
+    .ico{font-size:35px}
+    .card h3{color:var(--navy);margin:8px 0}
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .value{background:var(--light);padding:17px;border-radius:8px}
+    .value b{display:block;color:var(--navy)}
+    .people{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .person{text-align:center;border:1px solid #e3e9ef;border-radius:9px;padding:22px 12px}
+    .avatar{width:68px;height:68px;border-radius:50%;background:#e4eef8;color:var(--blue);display:grid;place-items:center;margin:0 auto 10px;font-size:25px}
+    .person h3{font-size:16px;color:var(--navy)}
+    .person p{font-size:13px;color:var(--muted)}
+    .register{background:var(--navy);color:white}
+    .register h2{color:white}
+    .register .heading p{color:#cbd9e7}
+    form{background:white;color:var(--ink);padding:26px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{font-size:13px;font-weight:bold;color:var(--navy);display:block;margin-bottom:5px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfe8;border-radius:6px;font:inherit;background:white}
+    textarea{min-height:90px;resize:vertical}
+    .full{grid-column:1/-1}
+    .status{font-size:14px;grid-column:1/-1;color:#176b3a;font-weight:bold}
+    .submit{background:var(--gold);color:var(--navy);font-size:15px}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    footer{background:#04152b;color:#cbd9e7;padding:25px 0;font-size:13px}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy);padding:20px;flex-direction:column}nav.show{display:flex}.menu{display:block}.grid2,.contact{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.people{grid-template-columns:1fr 1fr}}
+    @media(max-width:540px){.cards,.values{grid-template-columns:1fr}.hero{padding:75px 0}.people{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span class="mark">🏸</span><span>PB MABA RAYA<small>PERSATUAN BULUTANGKIS MABA RAYA</small></span></a>
+  <button class="menu" onclick="document.getElementById('links').classList.toggle('show')" aria-label="Menu">☰</button>
+  <nav id="links"><a href="#home">Beranda</a><a href="#profil">Profil</a><a href="#program">Kegiatan</a><a href="#pengurus">Pengurus</a><a href="#daftar">Daftar Atlet</a><a href="#kontak">Kontak</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div class="tag">Persatuan Bulutangkis Maba Raya</div>
+  <h1>PB <span>MABA RAYA</span></h1>
+  <h2>Bersatu dalam Olahraga, Menuju Prestasi</h2>
+  <p>Wadah pembinaan dan pengembangan atlet bulutangkis yang berprestasi, sportif, disiplin, dan berkarakter.</p>
+  <div class="actions"><a class="btn primary" href="#daftar">Daftar Menjadi Atlet</a><a class="btn outline" href="#profil">Tentang Kami</a></div>
+</div></section>
+<section id="profil"><div class="wrap grid2">
+  <div><div class="heading"><div class="tag">Profil Klub</div><h2>Mengenal PB Maba Raya</h2><p class="muted">PB Maba Raya merupakan organisasi olahraga bulutangkis yang menjadi wadah pembinaan atlet, pengembangan bakat, dan penguatan persaudaraan melalui olahraga.</p></div>
+  <p class="muted">Melalui latihan terarah, kompetisi, dan pembinaan berkelanjutan, PB Maba Raya berupaya melahirkan atlet yang memiliki kemampuan, mental bertanding, disiplin, serta menjunjung tinggi sportivitas.</p>
+  <div class="values"><div class="value"><b>Visi</b><small>Maju dan berprestasi.</small></div><div class="value"><b>Misi</b><small>Membina atlet secara berkelanjutan.</small></div><div class="value"><b>Nilai</b><small>Disiplin dan sportivitas.</small></div></div></div>
+  <div class="emblem">🏸<small>PB MABA RAYA</small></div>
+</div></section>
+<section class="soft" id="program"><div class="wrap"><div class="heading"><div class="tag">Aktivitas Klub</div><h2>Program dan Kegiatan</h2><p class="muted">Kegiatan untuk meningkatkan kemampuan, mental bertanding, dan kekompakan atlet.</p></div>
+  <div class="cards"><article class="card"><div class="ico">🏸</div><h3>Latihan Rutin</h3><p class="muted">Latihan teknik dasar, footwork, strategi permainan, dan kondisi fisik.</p></article>
+  <article class="card"><div class="ico">🏆</div><h3>Turnamen</h3><p class="muted">Pertandingan persahabatan dan kejuaraan untuk mengasah mental bertanding.</p></article>
+  <article class="card"><div class="ico">🤝</div><h3>Silaturahmi</h3><p class="muted">Membangun kekompakan atlet, pelatih, pengurus, dan keluarga klub.</p></article></div>
+</div></section>
+<section id="pengurus"><div class="wrap"><div class="heading"><div class="tag">Organisasi</div><h2>Struktur Pengurus</h2><p class="muted">Silakan ganti contoh jabatan dan nama dengan susunan pengurus resmi.</p></div>
+  <div class="people"><div class="person"><div class="avatar">K</div><h3>Nama Ketua</h3><p>Ketua Umum</p></div><div class="person"><div class="avatar">W</div><h3>Nama Wakil</h3><p>Wakil Ketua</p></div><div class="person"><div class="avatar">S</div><h3>Nama Sekretaris</h3><p>Sekretaris</p></div><div class="person"><div class="avatar">B</div><h3>Nama Bendahara</h3><p>Bendahara</p></div></div>
+</div></section>
+<section class="register" id="daftar"><div class="wrap"><div class="heading"><div class="tag">Pendaftaran Anggota</div><h2>Daftar Menjadi Atlet PB Maba Raya</h2><p>Isi formulir berikut. Data pendaftaran akan disimpan ke Google Sheets milik pengurus.</p></div>
+<form id="registrationForm" onsubmit="sendRegistration(event)">
+  <div><label for="nama">Nama lengkap *</label><input id="nama" name="nama" required maxlength="100"></div>
+  <div><label for="tanggalLahir">Tanggal lahir *</label><input id="tanggalLahir" name="tanggalLahir" type="date" required></div>
+  <div><label for="jenisKelamin">Jenis kelamin *</label><select id="jenisKelamin" name="jenisKelamin" required><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+  <div><label for="kategori">Kategori atlet *</label><select id="kategori" name="kategori" required><option value="">Pilih kategori</option><option>Usia dini</option><option>Anak-anak</option><option>Pemula</option><option>Remaja</option><option>Taruna</option><option>Dewasa</option><option>Umum / Rekreasi</option></select></div>
+  <div class="full"><label for="alamat">Alamat *</label><textarea id="alamat" name="alamat" required maxlength="500"></textarea></div>
+  <div><label for="whatsapp">Nomor WhatsApp *</label><input id="whatsapp" name="whatsapp" type="tel" required maxlength="20" placeholder="Contoh: 08xxxxxxxxxx"></div>
+  <div><label for="wali">Nama orang tua / wali</label><input id="wali" name="wali" maxlength="100"></div>
+  <div class="full"><button class="btn submit" id="submitBtn" type="submit">Kirim Pendaftaran</button></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</form></div></section>
+<section id="kontak"><div class="wrap contact"><div><div class="tag">Hubungi Kami</div><h2>Kontak PB Maba Raya</h2><p class="muted">Informasi latihan, pendaftaran, dan kerja sama.</p></div><div class="card"><p><b>Sekretariat:</b> [Isi alamat sekretariat]</p><p><b>Tempat latihan:</b> [Isi nama GOR]</p><p><b>WhatsApp:</b> [Isi nomor pengurus]</p><p><b>Media sosial:</b> [Isi akun resmi klub]</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> PB Maba Raya</span><span>Bersatu dalam Olahraga • Menuju Prestasi</span></div></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
 
+function sendRegistration(event) {
+  event.preventDefault();
+  const form = document.getElementById('registrationForm');
+  const button = document.getElementById('submitBtn');
+  const status = document.getElementById('status');
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  button.disabled = true;
+  button.textContent = 'Mengirim...';
+  status.textContent = '';
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      status.textContent = result.message;
+      status.style.color = '#176b3a';
+      form.reset();
+      button.disabled = false;
+      button.textContent = 'Kirim Pendaftaran';
+    })
+    .withFailureHandler(function(error) {
+      status.textContent = error && error.message ? error.message : 'Pendaftaran gagal. Silakan coba kembali.';
+      status.style.color = '#b42318';
+      button.disabled = false;
+      button.textContent = 'Kirim Pendaftaran';
+    })
+    .submitRegistration(data);
+}
+</script>
+</body>
+</html>
